@@ -1,0 +1,20 @@
+No,Feature,Group,How_Created,Reason
+1,RET_1,Base OHLCV,ln(Close_t/Close_previous_global),Latest close log-return
+2,OPEN_GAP,Base OHLCV,ln(Open_t/Previous_Close_Global),Opening gap from previous bar
+3,BODY_PCT,Base OHLCV,ln(Close_t/Open_t),Candle body return
+4,RANGE_PCT,Base OHLCV,ln(High_t/Low_t),High-low range
+5,CLOSE_LOCATION,Base OHLCV,clip((Close-Low)/(High-Low),0,1),Close position inside bar range
+6,LOG_VOLUME,Base OHLCV,ln(1+max(Volume,0)),Log-scaled volume
+7,VOL_CHANGE,Base OHLCV,LOG_VOLUME difference within TradeDate,Intraday volume change
+8,TOD_SIN,Time,sin(2*pi*minute_from_open/390),Cyclical intraday time
+9,TOD_COS,Time,cos(2*pi*minute_from_open/390),Cyclical intraday time
+10,DOW_SIN,Time,sin(2*pi*day_of_week/5),Cyclical weekday
+11,DOW_COS,Time,cos(2*pi*day_of_week/5),Cyclical weekday
+12,MKT_MOM_20D,Market context,pct_change(Daily_Close,20).shift(1),Lagged 20-session momentum
+13,MKT_VOL_20D,Market context,rolling_std(Daily_Return,20,min_periods=15).shift(1),Lagged daily volatility
+14,MKT_MA20_GAP,Market context,Daily_Close.shift(1)/rolling_mean(Daily_Close,20).shift(1)-1,Lagged daily MA20 gap
+15,MKT_DD_60D,Market context,Daily_Close.shift(1)/rolling_max(Daily_Close,60).shift(1)-1,Lagged 60-session drawdown
+16,BB_pctB_20,Technical RF-selected,Bollinger %B over 20 completed bars,Random Forest selected H05 technical feature
+17,Volume_Z_20,Technical RF-selected,Volume z-score over rolling 20 completed bars,Random Forest selected H05 technical feature
+18,ROC_6,Technical RF-selected,Close_t/Close_t-6-1,30-minute intraday momentum
+19,sentiment_surprise,FiNTA sentiment RF-selected,weighted current 0-4h direction minus previous 4-8h direction,Only use articles available before Decision_Time
