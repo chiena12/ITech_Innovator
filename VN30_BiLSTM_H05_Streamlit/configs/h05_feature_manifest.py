@@ -1,0 +1,10 @@
+FEATURES = [
+    "RET_1", "OPEN_GAP", "BODY_PCT", "RANGE_PCT", "CLOSE_LOCATION",
+    "LOG_VOLUME", "VOL_CHANGE", "TOD_SIN", "TOD_COS", "DOW_SIN",
+    "DOW_COS", "MKT_MOM_20D", "MKT_VOL_20D", "MKT_MA20_GAP",
+    "MKT_DD_60D", "BB_pctB_20", "Volume_Z_20", "ROC_6",
+    "sentiment_surprise",
+]
+LOOKBACK = 200
+HORIZON = "H05"
+BAR_MINUTES = 5

@@ -1,0 +1,28 @@
+name: VN30 H05 Streamlit checks
+
+on:
+  push:
+    branches: ["feature/vn30-bilstm-h05-streamlit"]
+    paths:
+      - "VN30_BiLSTM_H05_Streamlit/**"
+      - ".github/workflows/vn30-h05-streamlit-ci.yml"
+  pull_request:
+    paths:
+      - "VN30_BiLSTM_H05_Streamlit/**"
+      - ".github/workflows/vn30-h05-streamlit-ci.yml"
+
+jobs:
+  source-check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: VN30_BiLSTM_H05_Streamlit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile Python
+        run: python -m compileall -q streamlit_app.py configs src tests
+      - name: Run feature contract tests
+        run: python -m unittest discover -s tests -v
