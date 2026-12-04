@@ -1,7 +1,14 @@
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
+
+# Streamlit Community Cloud starts from the repository root even when
+# the entrypoint lives in a subfolder. Add this project folder explicitly.
+PROJECT_ROOT = Path(__file__).resolve().parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 import pandas as pd
 import streamlit as st
